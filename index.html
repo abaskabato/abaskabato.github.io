@@ -5,241 +5,240 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Abas Kabato</title>
     <style>
-      * {
+      body {
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
-      }
-      
-      body {
+        background-color: white;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        line-height: 1.6;
-        color: #222;
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 50px 25px;
-        background: #fff;
+        font-size: 16px;
+        line-height: 1.4;
+        color: #333;
       }
-      
+
       .container {
-        max-width: 800px;
-        margin: 0 auto;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 15px;
+        padding-right: 15px;
       }
-      
+      @media (min-width: 992px) {
+        .container {
+          width: 970px;
+        }
+      }
+
       .row {
-        display: flex;
-        gap: 30px;
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
       }
-      
+
+      #dhead {
+        margin-top: 20px;
+      }
+
       #dpic {
-        flex-shrink: 0;
+        grid-column: span 6;
+        text-align: right;
       }
-      
-      #dpic img {
-        width: 180px;
-        height: 180px;
-        border-radius: 4px;
-        object-fit: contain;
-        background: #f5f5f5;
-      }
-      
+
       #ddesc {
-        flex: 1;
+        padding-top: 40px;
+        padding-left: 20px;
+        grid-column: span 6;
       }
-      
-      #ddesc h1 {
-        font-size: 2.2rem;
-        font-weight: 700;
-        margin-bottom: 10px;
-        letter-spacing: -0.5px;
+
+      @media (max-width: 991px) {
+        #dpic {
+          grid-column: span 12;
+          text-align: center;
+        }
+        #ddesc {
+          grid-column: span 12;
+          padding-top: 20px;
+          text-align: center;
+          padding-left: 0;
+        }
       }
-      
-      #ddesc h2 {
-        font-size: 1.05rem;
-        font-weight: 400;
-        color: #555;
-        margin-bottom: 18px;
-        line-height: 1.55;
+
+      h1 {
+        font-size: 34px;
+        font-weight: normal;
+        padding: 0;
+        margin: 0;
       }
-      
+
+      h2 {
+        font-weight: normal;
+        font-style: italic;
+        color: #999;
+        font-size: 18px;
+        padding: 0;
+        margin: 5px 0 10px 0;
+      }
+      @media (min-width: 992px) {
+        h2 {
+          max-width: 320px;
+        }
+      }
+
+      #dpic img {
+        width: 240px;
+        height: 240px;
+        border-radius: 120px;
+        object-fit: cover;
+      }
+
       #dico {
         display: flex;
-        gap: 12px;
+        gap: 6px;
         flex-wrap: wrap;
       }
-      
+      @media (min-width: 992px) {
+        #dico {
+          max-width: 300px;
+        }
+      }
+
       #dico a {
         display: inline-block;
       }
-      
+
       #dico img.iico {
-        width: 22px;
-        height: 22px;
+        width: 40px;
+        height: 40px;
         opacity: 0.6;
         transition: opacity 0.2s;
         filter: grayscale(100%);
       }
-      
+
       #dico img.iico:hover {
         opacity: 1;
         filter: grayscale(0%);
       }
-      
+
       hr {
-        border: none;
-        border-top: 1px solid #e5e5e5;
-        margin: 25px 0;
+        height: 1px;
+        background-image: -webkit-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
+        background-image: -moz-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
+        background-image: -ms-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
+        background-image: -o-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
+        padding: 0;
+        margin: 20px 0px 20px 0px;
+        border: 0;
       }
-      
+
       .ctitle {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        color: #888;
-        margin-bottom: 18px;
-        margin-top: 35px;
-        font-weight: 600;
+        font-size: 36px;
+        margin-bottom: 20px;
+        margin-top: 40px;
       }
-      
-      #history .entry {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 22px;
-      }
-      
-      #history .timespan {
-        width: 80px;
-        flex-shrink: 0;
-        font-size: 0.8rem;
-        color: #777;
-        letter-spacing: 0.3px;
-      }
-      
-      #history .ico {
+
+      .ico {
+        grid-column: span 1;
+        vertical-align: top;
+        border-left: 2px solid #cfcfcf;
         position: relative;
-        width: 45px;
-        flex-shrink: 0;
       }
-      
-      #history .entry-dot {
-        position: absolute;
-        top: 8px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 7px;
-        height: 7px;
-        background: #ccc;
-        border-radius: 50%;
-      }
-      
-      #history .ico img {
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
-        object-fit: contain;
-        margin-top: 22px;
+
+      .ico img {
+        border-radius: 5px;
+        width: 100%;
+        max-width: 32px;
+        margin-left: 10px;
+        margin-top: 4px;
         opacity: 0.85;
       }
-      
-      #history .desc {
-        flex: 1;
+
+      .entry-dot {
+        position: absolute;
+        top: 0px;
+        left: -8px;
+        width: 10px;
+        height: 10px;
+        border-radius: 7px;
+        background-color: #cfcfcf;
+        border: 2px solid white;
       }
-      
-      #history .desc a {
+
+      .timespan {
+        grid-column: span 2;
+        font-size: 14px;
+        text-align: right;
+        padding-right: 5px;
+        color: #bbb;
+      }
+
+      .desc {
+        grid-column: span 9;
+        vertical-align: top;
+        font-size: 17px;
+        padding-left: 20px;
+        padding-bottom: 20px;
+      }
+
+      .desc a {
         color: #0074cc;
         text-decoration: none;
       }
-      
-      #history .desc a:hover {
+
+      .desc a:hover {
         text-decoration: underline;
       }
-      
-      #history .role {
+
+      .role {
         font-weight: 600;
         color: #000;
       }
-      
-      #history .company {
+
+      .company {
         color: #0074cc;
       }
-      
-      #bio .ctitle {
-        margin-top: 0;
-      }
 
-      #bio div {
-        font-size: 1rem;
-        line-height: 1.6;
+      #bio p {
+        font-size: 17px;
         color: #333;
+        line-height: 1.5;
+        margin: 0;
       }
 
-      #education .desc {
+      .project {
+        margin-bottom: 14px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .project:last-child {
+        border-bottom: none;
+      }
+
+      .pico {
+        float: left;
+        margin-right: 12px;
+      }
+
+      .pico img {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        margin-top: 2px;
+      }
+
+      .pdesc {
+        font-size: 16px;
         color: #444;
       }
 
-      #education .entry {
-        display: flex;
-        gap: 15px;
-        margin-bottom: 22px;
-      }
-
-      #education .timespan {
-        width: 80px;
-        flex-shrink: 0;
-        font-size: 0.8rem;
-        color: #777;
-        letter-spacing: 0.3px;
-      }
-
-      #education .ico {
-        position: relative;
-        width: 45px;
-        flex-shrink: 0;
-      }
-
-      #education .ico img {
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
-        object-fit: contain;
-        margin-top: 22px;
-        opacity: 0.85;
-      }
-
-      #education .desc a {
+      .pdesc a {
         color: #0074cc;
         text-decoration: none;
+        font-weight: 600;
       }
 
-      #education .desc a:hover {
+      .pdesc a:hover {
         text-decoration: underline;
       }
 
-      #education .role {
-        font-weight: 600;
-        color: #000;
-      }
-
-      #education .company {
-        color: #0074cc;
-      }
-
-      #projects .entry .desc .project-name {
-        font-weight: 600;
-        color: #0074cc;
-        text-decoration: none;
-      }
-
-      #projects .entry .desc .project-name:hover {
-        text-decoration: underline;
-      }
-
-      #projects .entry .desc .project-desc {
-        color: #555;
-        font-size: 0.93rem;
-      }
-
-      #projects .entry .desc .lang-tag {
+      .pdesc .lang-tag {
         display: inline-block;
         font-size: 0.7rem;
         padding: 1px 7px;
@@ -251,80 +250,73 @@
         letter-spacing: 0.3px;
       }
 
-      #writing .ctitle {
-        margin-top: 45px;
+      .pend {
+        clear: both;
       }
 
-      #writing .desc a {
-        font-weight: 500;
-        color: #0074cc;
+      .gray-section {
+        background-color: #f5f5f5;
+        padding-top: 1px;
+        margin-top: 30px;
+        padding-bottom: 30px;
       }
 
-      #writing .desc {
-        color: #333;
-        font-size: 0.98rem;
+      #writing ul {
+        list-style-type: none;
+        padding-left: 0;
+        font-size: 16px;
       }
 
-      #writing .year-heading {
-        font-weight: 600;
-        color: #444;
-        font-size: 0.9rem;
-        margin-bottom: 10px;
-        margin-top: 18px;
-      }
-      
-      #writing .writing-intro {
+      #writing ul li {
+        margin-bottom: 8px;
         color: #555;
-        font-size: 0.95rem;
-        margin-bottom: 18px;
       }
-      
-      .links-list {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-bottom: 20px;
+
+      #writing ul li .w-date {
+        color: #999;
+        font-size: 14px;
       }
-      
-      .links-list a {
+
+      #writing ul li a {
         color: #0074cc;
         text-decoration: none;
       }
-      
-      .links-list a:hover {
+
+      #writing ul li a:hover {
         text-decoration: underline;
       }
-      
-      @media (max-width: 600px) {
-        body {
-          padding: 30px 20px;
-        }
-        
-        .row {
-          flex-direction: column;
-        }
-        
-        #dpic img {
-          width: 100px;
-          height: 100px;
-        }
-        
-        #ddesc h1 {
-          font-size: 1.8rem;
-        }
-        
-        #history .entry {
-          flex-direction: column;
-          gap: 8px;
-        }
-        
-        #history .timespan {
-          width: auto;
-          font-size: 0.75rem;
-        }
-        
-        #history .ico {
+
+      #writing .writing-intro {
+        font-size: 17px;
+        color: #444;
+        margin-bottom: 18px;
+      }
+
+      #education .desc {
+        color: #444;
+        font-size: 16px;
+      }
+
+      @media (max-width: 991px) {
+        .ico {
           display: none;
+        }
+        .timespan {
+          grid-column: span 3;
+          text-align: left;
+        }
+        .desc {
+          grid-column: span 12;
+          padding-left: 0;
+        }
+        #bio p {
+          font-size: 16px;
+        }
+        .ctitle {
+          font-size: 28px;
+        }
+        h1 {
+          font-size: 28px;
         }
       }
     </style>
@@ -334,7 +326,7 @@
     <div id="dhead" class="container">
       <div class="row">
         <div id="dpic">
-          <img src="profile.jpg" class="ppic" />
+          <img src="profile.jpg" />
         </div>
         <div id="ddesc">
           <h1>Abas Kabato</h1>
@@ -352,18 +344,11 @@
 
     <hr>
 
-    <div id="bio" class="container">
-      <div class="ctitle">bio</div>
-      <div>Senior IT and Cloud Infrastructure Engineer with over seven years of experience building resilient, large-scale technology environments. Expert in DevOps-driven automation, cloud operations, and network engineering (Juniper/Cisco). Proven record improving operational efficiency by 50% and managing platforms serving 250,000+ users.</div>
-    </div>
-
     <div id="history" class="container">
       <div class="ctitle">experience</div>
 
       <div class="entry row">
-        <div class="timespan">
-          2025 -
-        </div>
+        <div class="timespan">2025 -</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/recrutas.ai" onerror="this.style.display='none'" />
@@ -374,9 +359,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          Jun 2025 -
-        </div>
+        <div class="timespan">Jun 2025 -</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/starbucks.com" onerror="this.style.display='none'" />
@@ -387,9 +370,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          Jun 2020 -
-        </div>
+        <div class="timespan">Jun 2020 -</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/amazon.com" onerror="this.style.display='none'" />
@@ -400,9 +381,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2022 - 2025
-        </div>
+        <div class="timespan">2022 - 2025</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/eec-wa.org" onerror="this.style.display='none'" />
@@ -413,9 +392,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2021 - 2022
-        </div>
+        <div class="timespan">2021 - 2022</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/pella.com" onerror="this.style.display='none'" />
@@ -426,9 +403,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2021
-        </div>
+        <div class="timespan">2021</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/becu.org" onerror="this.style.display='none'" />
@@ -439,9 +414,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2019 - 2020
-        </div>
+        <div class="timespan">2019 - 2020</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/becu.org" onerror="this.style.display='none'" />
@@ -452,9 +425,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2015 - 2017
-        </div>
+        <div class="timespan">2015 - 2017</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/hexagonview.com" onerror="this.style.display='none'" />
@@ -469,9 +440,7 @@
       <div class="ctitle">education</div>
 
       <div class="entry row">
-        <div class="timespan">
-          2018 – 2019
-        </div>
+        <div class="timespan">2018 - 2019</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/pdx.edu" onerror="this.style.display='none'" />
@@ -482,9 +451,7 @@
       </div>
 
       <div class="entry row">
-        <div class="timespan">
-          2012 – 2017
-        </div>
+        <div class="timespan">2012 - 2017</div>
         <div class="ico">
           <div class="entry-dot"></div>
           <img src="https://logo.clearbit.com/aau.edu.et" onerror="this.style.display='none'" />
@@ -495,144 +462,127 @@
       </div>
     </div>
 
-    <div id="projects" class="container">
-      <div class="ctitle">projects</div>
+    <div id="bio" class="container">
+      <div class="ctitle">bio</div>
+      <p>Senior IT and Cloud Infrastructure Engineer with over seven years of experience building resilient, large-scale technology environments. Expert in DevOps-driven automation, cloud operations, and network engineering (Juniper/Cisco). Proven record improving operational efficiency by 50% and managing platforms serving 250,000+ users.</p>
+    </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-        </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/StreetPost" class="project-name">StreetPost</a>
-          <span class="lang-tag">Dart</span>
-          <br>
-          <span class="project-desc">Free, open-source, location-locked community notice boards.</span>
-        </div>
-      </div>
+    <div class="gray-section">
+      <div id="projects" class="container">
+        <div class="ctitle">projects</div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/StreetPost">StreetPost</a>
+            <span class="lang-tag">Dart</span>
+            <br>Free, open-source, location-locked community notice boards.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/flipphonenews" class="project-name">Flip Cast</a>
-          <span class="lang-tag">JavaScript</span>
-          <br>
-          <span class="project-desc">Open source 3D flip phone in your browser with thousands of live radio stations and podcasts.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/flipphonenews">Flip Cast</a>
+            <span class="lang-tag">JavaScript</span>
+            <br>Open source 3D flip phone in your browser with thousands of live radio stations and podcasts.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/DropInK" class="project-name">DropInK</a>
-          <span class="lang-tag">TypeScript</span>
-          <br>
-          <span class="project-desc">Agentic Tattoo Design — AI-powered tattoo design assistant.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/DropInK">DropInK</a>
+            <span class="lang-tag">TypeScript</span>
+            <br>Agentic Tattoo Design — AI-powered tattoo design assistant.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/rainierit" class="project-name">Rainier IT</a>
-          <span class="lang-tag">TypeScript</span>
-          <br>
-          <span class="project-desc">IT services and solutions platform.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/rainierit">Rainier IT</a>
+            <span class="lang-tag">TypeScript</span>
+            <br>IT services and solutions platform.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis" class="project-name">Azure Pipelines Error Analysis</a>
-          <span class="lang-tag">PowerShell</span>
-          <br>
-          <span class="project-desc">A reusable PowerShell framework for analyzing Azure DevOps pipeline errors and Azure resource usage.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis">Azure Pipelines Error Analysis</a>
+            <span class="lang-tag">PowerShell</span>
+            <br>A reusable PowerShell framework for analyzing Azure DevOps pipeline errors and Azure resource usage.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/GSOC_AI" class="project-name">GSOC AI</a>
-          <span class="lang-tag">TypeScript</span>
-          <br>
-          <span class="project-desc">Agentic GSOC — AI-powered security operations center tooling.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/GSOC_AI">GSOC AI</a>
+            <span class="lang-tag">TypeScript</span>
+            <br>Agentic GSOC — AI-powered security operations center tooling.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/recrutasdevfesto" class="project-name">recrutasdevfesto</a>
-          <br>
-          <span class="project-desc">The definitive operating guide for scaling a prototype into V1 — technical debt resolution, TDD quality gates, and architectural discipline.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/recrutasdevfesto">recrutasdevfesto</a>
+            <br>The definitive operating guide for scaling a prototype into V1 — technical debt resolution, TDD quality gates, and architectural discipline.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/AIBootCamp" class="project-name">AI BootCamp</a>
-          <br>
-          <span class="project-desc">Curated AI resources and learning materials.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/AIBootCamp">AI BootCamp</a>
+            <br>Curated AI resources and learning materials.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/Afaan-Oromoo" class="project-name">Afaan Oromoo LLM</a>
-          <br>
-          <span class="project-desc">Language model resources for Afaan Oromoo.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/Afaan-Oromoo">Afaan Oromoo LLM</a>
+            <br>Language model resources for Afaan Oromoo.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/TheMegaWattReport" class="project-name">The MegaWatt Report</a>
-          <br>
-          <span class="project-desc">Energy sector analysis and reporting.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/TheMegaWattReport">The MegaWatt Report</a>
+            <br>Energy sector analysis and reporting.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/betaseattle" class="project-name">Beta Seattle</a>
-          <br>
-          <span class="project-desc">Community platform for Seattle's tech and innovation scene.</span>
-        </div>
-      </div>
 
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/betaseattle">Beta Seattle</a>
+            <br>Community platform for Seattle's tech and innovation scene.
+          </div>
+          <div class="pend"></div>
         </div>
-        <div class="desc">
-          <a href="https://github.com/abaskabato/affordaboat" class="project-name">AffordaBoat</a>
-          <br>
-          <span class="project-desc">Affordable boat ownership platform.</span>
+
+        <div class="project">
+          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
+          <div class="pdesc">
+            <a href="https://github.com/abaskabato/affordaboat">AffordaBoat</a>
+            <br>Affordable boat ownership platform.
+          </div>
+          <div class="pend"></div>
         </div>
       </div>
     </div>
@@ -640,73 +590,17 @@
     <div id="writing" class="container">
       <div class="ctitle">writing</div>
       <div class="writing-intro">I write about technology, engineering, philosophy, and the ideas shaping our future.</div>
-
-      <div class="year-heading">2025</div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/medium.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://medium.com/@Abas_Kabato/measuring-innovation-fda256fe8647">Measuring Innovation</a> — Exploring how we define and track progress in technology and society.
-        </div>
-      </div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/eec-wa.org" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://eec-wa.org/news/bridging-the-digital-divide-why-digital-equity-matters-in-washington-and-beyond/">Bridging the Digital Divide</a> — Why digital equity matters in Washington and beyond.
-        </div>
-      </div>
-
-      <div class="year-heading">2024</div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/expo.dev" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://expo.dev/blog/from-idea-to-google-play-store-in-100-days">From idea to Google Play Store in 100 days</a> — Featured on Expo's blog as the tech lead behind the ConnectWA app.
-        </div>
-      </div>
-
-      <div class="year-heading">2021</div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/medium.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://medium.com/@Abas_Kabato/faith-is-hypothetical-risk-892159a353a1">Faith is Hypothetical Risk</a> — Exploring the intersection of faith and risk-taking mindset.
-        </div>
-      </div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/medium.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://medium.com/@Abas_Kabato/average-people-money-time-problem-a556aa3abe">Average People 'Money-Time' Problem</a> — Reflections on the relationship between money, time, and life choices.
-        </div>
-      </div>
-
-      <div class="entry row">
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/medium.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <a href="https://medium.com/@Abas_Kabato/is-your-thinking-as-clear-as-day-6a898b3a51b5">Is Your Thinking as Clear as Day?</a> — Exploring clarity in thought and decision-making.
-        </div>
-      </div>
+      <ul>
+        <li><span class="w-date">2025</span> <a href="https://medium.com/@Abas_Kabato/measuring-innovation-fda256fe8647">Measuring Innovation</a> — Exploring how we define and track progress in technology and society.</li>
+        <li><span class="w-date">2025</span> <a href="https://eec-wa.org/news/bridging-the-digital-divide-why-digital-equity-matters-in-washington-and-beyond/">Bridging the Digital Divide</a> — Why digital equity matters in Washington and beyond.</li>
+        <li><span class="w-date">2024</span> <a href="https://expo.dev/blog/from-idea-to-google-play-store-in-100-days">From idea to Google Play Store in 100 days</a> — Featured on Expo's blog as the tech lead behind the ConnectWA app.</li>
+        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/faith-is-hypothetical-risk-892159a353a1">Faith is Hypothetical Risk</a> — Exploring the intersection of faith and risk-taking mindset.</li>
+        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/average-people-money-time-problem-a556aa3abe">Average People 'Money-Time' Problem</a> — Reflections on the relationship between money, time, and life choices.</li>
+        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/is-your-thinking-as-clear-as-day-6a898b3a51b5">Is Your Thinking as Clear as Day?</a> — Exploring clarity in thought and decision-making.</li>
+      </ul>
     </div>
+
+    <br><br><br>
 
   </body>
 </html>
