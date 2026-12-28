@@ -88,8 +88,7 @@ a:hover, a:focus-visible { color: var(--prompt); border-color: var(--prompt); ou
     <section>
       <div class="cmd">cat now.md</div>
       <div class="out">
-        <p>I'm building <a href="https://www.recrutas.ai">Recrutas</a>, a free job search tool for US job seekers. You upload a resume and get matched to jobs posted on employers' own job boards, not reposts. If a job you applied to gets taken down or quietly reposted, you hear about it. Anyone can check a posting without signing up at <a href="https://www.recrutas.ai/check">recrutas.ai/check</a>.</p>
-        <p>It runs on a small team of AI agents and local models I set up myself, which is a big part of what's below.</p>
+        <p>I'm building <a href="https://www.recrutas.ai">Recrutas</a>, a free job search tool for US job seekers. It matches your resume to jobs posted on employers' own job boards and tells you when a job you applied to is taken down.</p>
       </div>
     </section>
 
@@ -97,7 +96,7 @@ a:hover, a:focus-visible { color: var(--prompt); border-color: var(--prompt); ou
       <div class="cmd">ls ai/</div>
       <div class="out">
         <div class="ls">
-          <span class="dir">recrutas/</span><span class="dir">agents/</span><span class="dir">local-fleet/</span><span class="dir">natal/</span><span class="dir">blackfish/</span><span class="dir">resumechef/</span><span class="dir">megawatt-report/</span><span class="dir">gsoc-ai/</span><span class="dir">momo/</span><span class="dir">flipcast/</span><span class="dir">dropink/</span><span class="dir">afaan-oromoo-llm/</span>
+          <span class="dir">recrutas/</span><span class="dir">agents/</span><span class="dir">local-models/</span><span class="dir">resumechef/</span><span class="dir">megawatt-report/</span><span class="dir">gsoc-ai/</span><span class="dir">momo/</span><span class="dir">flipcast/</span><span class="dir">dropink/</span><span class="dir">afaan-oromoo-llm/</span>
         </div>
       </div>
     </section>
@@ -105,31 +104,23 @@ a:hover, a:focus-visible { color: var(--prompt); border-color: var(--prompt); ou
     <section>
       <div class="cmd">cat ai/*/README</div>
       <div class="out list">
-        <div class="entry"><span>recrutas</span><p>Matches a resume against about 239,000 live jobs read straight from employers' own boards (count from Dec 27, 2026). Resumes only go to AI providers that don't train on what they're sent, with a rules-based parser as the fallback. A browser extension for Chrome and Firefox, plus an MCP connector for your own AI agent, fill applications using only facts from your resume. <span class="tag">TypeScript · Postgres · pgvector</span></p></div>
-        <div class="entry"><span>agents</span><p>Two AI agents run the company with me around the clock on a Mac mini: one does engineering, one does go-to-market. They read the inbox, open draft pull requests, run daily checks and write up what needs my decision. Nothing ships, posts or gets sent without my say-so. <span class="tag">Claude Code</span></p></div>
-        <div class="entry"><span>local-fleet</span><p>A backup brain for when the agents hit their usage limits: Qwen 3.6 35B running on the GPU of a Surface laptop. It reads about 150 tokens a second and writes about 18 (measured Dec 27, 2026). Every change to it has to pass a safety test first, including a 15-minute drill where it takes over for real. Two old Android tablets run a small model each as extra nodes.</p></div>
-        <div class="entry"><span>natal</span><p>Our own model for reading job posts: pay, years of experience, remote or not, and visa sponsorship, where the regular parser finds nothing. On a hand-checked set of 40 postings it got all 40 right.</p></div>
-        <div class="entry"><span>blackfish</span><p>A terminal app for the whole fleet. It routes each chat to the right local model, opens any agent's session in a tab, and only lets free cloud models see text that's meant to be public. <span class="tag">Python · Textual</span></p></div>
-        <div class="entry"><span>resumechef</span><p>Upload a master resume and a job posting, get back a tailored resume with an ATS keyword score, ready as a PDF. <a href="https://resumechef.vercel.app">resumechef.vercel.app</a> <span class="tag">Next.js · Claude</span></p></div>
-        <div class="entry"><span>megawatt-report</span><p>A weekly, data-only report on data center power, grid and land. A scraper pipeline collects, filters, dedupes and ranks sources, computes the figures and charts, and Claude drafts the issue for Substack.  <span class="tag">Python</span></p></div>
-        <div class="entry"><span>gsoc-ai</span><p>A desktop app for global security operations centers: incident triage, monitoring and threat intelligence with AI help. <span class="tag">Tauri · Rust · TypeScript</span></p></div>
-        <div class="entry"><span>momo</span><p>A personal assistant you text on Telegram or iMessage that does the errand instead of telling you how. <a href="https://www.textmomo.app">textmomo.app</a></p></div>
-        <div class="entry"><span>flipcast</span><p>Turns one horizontal video into vertical, square and wide cuts right in the browser. Face detection and speech-to-text run in the page, so your footage never leaves your device. <a href="https://flipcast.dev">flipcast.dev</a> <span class="tag">FFmpeg WASM · MediaPipe · Whisper</span></p></div>
-        <div class="entry"><span>dropink</span><p>An AI tattoo design assistant. <span class="tag">TypeScript</span></p></div>
-        <div class="entry"><span>afaan-oromoo-llm</span><p>Language model resources for Afaan Oromoo, a language most models barely know.</p></div>
+        <div class="entry"><span>recrutas</span><p>Job matching from employers' own job boards, plus help filling applications using only what's on your resume.</p></div>
+        <div class="entry"><span>agents</span><p>AI agents that help me run engineering and go-to-market for my projects.</p></div>
+        <div class="entry"><span>local-models</span><p>Open models running on my own hardware, so private data stays with me.</p></div>
+        <div class="entry"><span>resumechef</span><p>Tailors your resume to a job posting. <a href="https://resumechef.vercel.app">resumechef.vercel.app</a></p></div>
+        <div class="entry"><span>megawatt-report</span><p>A weekly, data-only report on data center power, grid and land.</p></div>
+        <div class="entry"><span>gsoc-ai</span><p>A desktop app for security operations centers, with AI help on incidents.</p></div>
+        <div class="entry"><span>momo</span><p>A personal assistant you text that does the errand for you. <a href="https://www.textmomo.app">textmomo.app</a></p></div>
+        <div class="entry"><span>flipcast</span><p>Turns one video into vertical, square and wide cuts, right in your browser. <a href="https://flipcast.dev">flipcast.dev</a></p></div>
+        <div class="entry"><span>dropink</span><p>An AI tattoo design assistant.</p></div>
+        <div class="entry"><span>afaan-oromoo-llm</span><p>Language model resources for Afaan Oromoo.</p></div>
       </div>
     </section>
 
     <section>
-      <div class="cmd">cat technical-work.log</div>
-      <div class="out log">
-        <div><time>jobs</time><p>Scrapers for the job boards companies actually use (Greenhouse, Lever, Ashby, Workday and more). A job comes down when it disappears from a board we read cleanly, and a guard holds back any board that suddenly loses most of its jobs.</p></div>
-        <div><time>crawl</time><p>A public crawler fleet on GitHub Actions that hands its results back as encrypted artifacts.</p></div>
-        <div><time>data</time><p>Postgres 17 with pgvector behind pgBouncer on a single small server. Search vectors are made locally with ONNX, so there's no paid embedding API. The database backup gets a real restore drill every week.</p></div>
-        <div><time>links</time><p>Every job points at a real posting. Sign-in pages, careers homepages and whole job boards get caught and fixed instead of shown.</p></div>
-        <div><time>truth</time><p>Facts on a form come only from your resume or your saved answers. If we can't read a number, it says "not available", never a guessed 0.</p></div>
-        <div><time>ci</time><p>Self-hosted CI runners on my own machines, so builds and scheduled jobs don't depend on paid minutes.</p></div>
-        <div><time>review</time><p>Every change goes through tests, an independent AI code review and a person before it ships.</p></div>
+      <div class="cmd">cat skills.txt</div>
+      <div class="out">
+        <p>AI agents and LLM apps · running models locally · data pipelines and scraping at scale · Postgres and vector search · CI/CD · cloud and network infrastructure</p>
       </div>
     </section>
 
