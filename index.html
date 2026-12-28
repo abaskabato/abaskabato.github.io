@@ -1,607 +1,197 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Abas Kabato</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: white;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        font-size: 16px;
-        line-height: 1.4;
-        color: #333;
-      }
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abas Kabato</title>
+<meta name="description" content="Abas Kabato: AI systems, job search infrastructure and local models. Founder of Recrutas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: one terminal window, one long shell session; every section is a command and its output. */
+:root {
+  --bg: #15171c;          /* the room behind the window */
+  --term: #1c1f26;        /* terminal background, slight blue bias */
+  --bar: #262a33;         /* title bar */
+  --fg: #d8d4c8;          /* warm off-white output */
+  --dim: #8b8a84;         /* comments, dates */
+  --prompt: #e5b567;      /* amber prompt */
+  --path: #7fb4ca;        /* soft cyan: paths, links */
+  --ok: #a3be8c;          /* green: status words */
+  --rule: #303540;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 400 15px/1.65 var(--mono);
+  padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.window { max-width: 920px; margin: 0 auto; background: var(--term); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--bar); border-bottom: 1px solid var(--rule); }
+.bar i { width: 12px; height: 12px; border-radius: 50%; background: #4a4f5a; display: block; }
+.bar span { margin-left: 10px; color: var(--dim); font-size: 13px; }
+.screen { padding: 22px clamp(14px, 4vw, 32px) 30px; display: grid; gap: 30px; }
+section { display: grid; gap: 10px; min-width: 0; }
+.cmd { color: var(--fg); font-weight: 600; word-break: break-word; }
+.cmd::before { content: "abas@kabato ~ % "; color: var(--prompt); font-weight: 600; }
+.out { display: grid; gap: 12px; min-width: 0; }
+p { margin: 0; max-width: 72ch; }
+h1 { font-size: clamp(26px, 6vw, 40px); line-height: 1.1; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+a { color: var(--path); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--path) 40%, transparent); }
+a:hover, a:focus-visible { color: var(--prompt); border-color: var(--prompt); outline: none; }
+.dim { color: var(--dim); }
+.ok { color: var(--ok); }
+.amber { color: var(--prompt); }
+.dir { color: var(--path); font-weight: 600; }
+.ls { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.entry { display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: 4px 18px; }
+.entry > :first-child { color: var(--path); font-weight: 600; }
+.entry .tag { color: var(--dim); font-size: 13px; }
+.list { display: grid; gap: 14px; }
+.log { display: grid; gap: 8px; }
+.log div { display: grid; grid-template-columns: 8.5ch minmax(0, 1fr); gap: 14px; }
+.log time, .hist time { color: var(--dim); font-variant-numeric: tabular-nums; }
+.hist { display: grid; gap: 14px; }
+.hist div { display: grid; grid-template-columns: 13ch minmax(0, 1fr); gap: 14px; }
+.hist b { color: var(--fg); }
+.cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--fg); vertical-align: text-bottom; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+@media (max-width: 560px) {
+  body { font-size: 14px; padding-block: 16px 32px; }
+  .entry, .log div, .hist div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .bar span { display: none; }
+}
+</style>
+</head>
+<body>
 
-      .container {
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 15px;
-        padding-right: 15px;
-      }
-      @media (min-width: 992px) {
-        .container {
-          width: 970px;
-        }
-      }
+<main class="window" aria-label="Abas Kabato, as a terminal session">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>abas@kabato: ~ (zsh)</span></div>
+  <div class="screen">
 
-      .row {
-        display: grid;
-        grid-template-columns: repeat(12, 1fr);
-      }
+    <section>
+      <div class="cmd">whoami</div>
+      <div class="out">
+        <h1>Abas Kabato</h1>
+        <p>I engineer scalable systems and AI solutions to solve societal problems. Right now that's job search. I'm also deeply interested in philosophy, the timeless pursuit of answering life's fundamental questions.</p>
+        <p class="dim"># 7+ years in IT and cloud infrastructure before this.</p>
+      </div>
+    </section>
 
-      #dhead {
-        margin-top: 20px;
-      }
+    <section>
+      <div class="cmd">cat now.md</div>
+      <div class="out">
+        <p>I'm building <a href="https://www.recrutas.ai">Recrutas</a>, a free job search tool for US job seekers. You upload a resume and get matched to jobs posted on employers' own job boards, not reposts. If a job you applied to gets taken down or quietly reposted, you hear about it. Anyone can check a posting without signing up at <a href="https://www.recrutas.ai/check">recrutas.ai/check</a>.</p>
+        <p>It runs on a small team of AI agents and local models I set up myself, which is a big part of what's below.</p>
+      </div>
+    </section>
 
-      #dpic {
-        grid-column: span 6;
-        text-align: right;
-      }
-
-      #ddesc {
-        padding-top: 40px;
-        padding-left: 20px;
-        grid-column: span 6;
-      }
-
-      @media (max-width: 991px) {
-        #dpic {
-          grid-column: span 12;
-          text-align: center;
-        }
-        #ddesc {
-          grid-column: span 12;
-          padding-top: 20px;
-          text-align: center;
-          padding-left: 0;
-        }
-      }
-
-      h1 {
-        font-size: 34px;
-        font-weight: normal;
-        padding: 0;
-        margin: 0;
-      }
-
-      h2 {
-        font-weight: normal;
-        font-style: italic;
-        color: #999;
-        font-size: 18px;
-        padding: 0;
-        margin: 5px 0 10px 0;
-      }
-      @media (min-width: 992px) {
-        h2 {
-          max-width: 320px;
-        }
-      }
-
-      #dpic img {
-        width: 240px;
-        height: 240px;
-        border-radius: 4px;
-        object-fit: contain;
-        background: #f5f5f5;
-      }
-
-      #dico {
-        display: flex;
-        gap: 6px;
-        flex-wrap: wrap;
-      }
-      @media (min-width: 992px) {
-        #dico {
-          max-width: 300px;
-        }
-      }
-
-      #dico a {
-        display: inline-block;
-      }
-
-      #dico img.iico {
-        width: 40px;
-        height: 40px;
-        opacity: 0.6;
-        transition: opacity 0.2s;
-        filter: grayscale(100%);
-      }
-
-      #dico img.iico:hover {
-        opacity: 1;
-        filter: grayscale(0%);
-      }
-
-      hr {
-        height: 1px;
-        background-image: -webkit-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-        background-image: -moz-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-        background-image: -ms-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-        background-image: -o-linear-gradient(left, rgba(0,0,0,0), rgba(0,0,0,0.75), rgba(0,0,0,0));
-        padding: 0;
-        margin: 20px 0px 20px 0px;
-        border: 0;
-      }
-
-      .ctitle {
-        font-size: 36px;
-        margin-bottom: 20px;
-        margin-top: 40px;
-      }
-
-      .ico {
-        grid-column: span 1;
-        vertical-align: top;
-        border-left: 2px solid #cfcfcf;
-        position: relative;
-      }
-
-      .ico img {
-        border-radius: 5px;
-        width: 100%;
-        max-width: 32px;
-        margin-left: 10px;
-        margin-top: 4px;
-        opacity: 0.85;
-      }
-
-      .entry-dot {
-        position: absolute;
-        top: 0px;
-        left: -8px;
-        width: 10px;
-        height: 10px;
-        border-radius: 7px;
-        background-color: #cfcfcf;
-        border: 2px solid white;
-      }
-
-      .timespan {
-        grid-column: span 2;
-        font-size: 14px;
-        text-align: right;
-        padding-right: 5px;
-        color: #bbb;
-      }
-
-      .desc {
-        grid-column: span 9;
-        vertical-align: top;
-        font-size: 17px;
-        padding-left: 20px;
-        padding-bottom: 20px;
-      }
-
-      .desc a {
-        color: #0074cc;
-        text-decoration: none;
-      }
-
-      .desc a:hover {
-        text-decoration: underline;
-      }
-
-      .role {
-        font-weight: 600;
-        color: #000;
-      }
-
-      .company {
-        color: #0074cc;
-      }
-
-      #bio p {
-        font-size: 17px;
-        color: #333;
-        line-height: 1.5;
-        margin: 0;
-      }
-
-      .project {
-        margin-bottom: 14px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid #eee;
-      }
-
-      .project:last-child {
-        border-bottom: none;
-      }
-
-      .pico {
-        float: left;
-        margin-right: 12px;
-      }
-
-      .pico img {
-        width: 32px;
-        height: 32px;
-        border-radius: 4px;
-        margin-top: 2px;
-      }
-
-      .pdesc {
-        font-size: 16px;
-        color: #444;
-      }
-
-      .pdesc a {
-        color: #0074cc;
-        text-decoration: none;
-        font-weight: 600;
-      }
-
-      .pdesc a:hover {
-        text-decoration: underline;
-      }
-
-      .pdesc .lang-tag {
-        display: inline-block;
-        font-size: 0.7rem;
-        padding: 1px 7px;
-        border-radius: 3px;
-        background: #eef;
-        color: #55a;
-        margin-left: 6px;
-        vertical-align: middle;
-        letter-spacing: 0.3px;
-      }
-
-      .pend {
-        clear: both;
-      }
-
-      .gray-section {
-        background-color: #f5f5f5;
-        padding-top: 1px;
-        margin-top: 30px;
-        padding-bottom: 30px;
-      }
-
-      #writing ul {
-        list-style-type: none;
-        padding-left: 0;
-        font-size: 16px;
-      }
-
-      #writing ul li {
-        margin-bottom: 8px;
-        color: #555;
-      }
-
-      #writing ul li .w-date {
-        color: #999;
-        font-size: 14px;
-      }
-
-      #writing ul li a {
-        color: #0074cc;
-        text-decoration: none;
-      }
-
-      #writing ul li a:hover {
-        text-decoration: underline;
-      }
-
-      #writing .writing-intro {
-        font-size: 17px;
-        color: #444;
-        margin-bottom: 18px;
-      }
-
-      #education .desc {
-        color: #444;
-        font-size: 16px;
-      }
-
-      @media (max-width: 991px) {
-        .ico {
-          display: none;
-        }
-        .timespan {
-          grid-column: span 3;
-          text-align: left;
-        }
-        .desc {
-          grid-column: span 12;
-          padding-left: 0;
-        }
-        #bio p {
-          font-size: 16px;
-        }
-        .ctitle {
-          font-size: 28px;
-        }
-        h1 {
-          font-size: 28px;
-        }
-      }
-    </style>
-  </head>
-  <body>
-
-    <div id="dhead" class="container">
-      <div class="row">
-        <div id="dpic">
-          <img src="profile.jpg" />
-        </div>
-        <div id="ddesc">
-          <h1>Abas Kabato</h1>
-          <h2>I engineer scalable systems and AI solutions to solve societal problems. I'm also deeply interested in Philosophy — the timeless pursuit of answering life's fundamental questions.</h2>
-          <div id="dico">
-            <a href="mailto:abaskabato@gmail.com"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/gmail.svg" class="iico" /></a>
-            <a href="https://github.com/abaskabato"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" class="iico" /></a>
-            <a href="https://www.linkedin.com/in/abaskabato"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linkedin.svg" class="iico" /></a>
-            <a href="https://medium.com/@Abas_Kabato"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/medium.svg" class="iico" /></a>
-            <a href="https://x.com/abaskabato"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/x.svg" class="iico" /></a>
-          </div>
+    <section>
+      <div class="cmd">ls ai/</div>
+      <div class="out">
+        <div class="ls">
+          <span class="dir">recrutas/</span><span class="dir">agents/</span><span class="dir">local-fleet/</span><span class="dir">natal/</span><span class="dir">blackfish/</span><span class="dir">resumechef/</span><span class="dir">megawatt-report/</span><span class="dir">gsoc-ai/</span><span class="dir">momo/</span><span class="dir">flipcast/</span><span class="dir">dropink/</span><span class="dir">afaan-oromoo-llm/</span>
         </div>
       </div>
-    </div>
+    </section>
 
-    <hr>
-
-    <div id="history" class="container">
-      <div class="ctitle">experience</div>
-
-      <div class="entry row">
-        <div class="timespan">2025 -</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/recrutas.ai" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Building 🏗️</span> at <a href="https://recrutas.ai" class="company">Recrutas.ai</a>. The hiring system is broken. Gatekeepers, bias, and silence have had their time. We reject it. Every candidate deserves a response. Talent knows no boundaries. Hiring must be driven by skill, fairness, and transparency. We're building a platform to dismantle the old ways and create a new future for hiring. Join us. Together, we will redefine opportunity. <a href="https://www.recrutas.ai/early-access">Early access</a>.
-        </div>
+    <section>
+      <div class="cmd">cat ai/*/README</div>
+      <div class="out list">
+        <div class="entry"><span>recrutas</span><p>Matches a resume against about 239,000 live jobs read straight from employers' own boards (count from Dec 27, 2026). Resumes only go to AI providers that don't train on what they're sent, with a rules-based parser as the fallback. A browser extension for Chrome and Firefox, plus an MCP connector for your own AI agent, fill applications using only facts from your resume. <span class="tag">TypeScript · Postgres · pgvector</span></p></div>
+        <div class="entry"><span>agents</span><p>Two AI agents run the company with me around the clock on a Mac mini: one does engineering, one does go-to-market. They read the inbox, open draft pull requests, run daily checks and write up what needs my decision. Nothing ships, posts or gets sent without my say-so. <span class="tag">Claude Code</span></p></div>
+        <div class="entry"><span>local-fleet</span><p>A backup brain for when the agents hit their usage limits: Qwen 3.6 35B running on the GPU of a Surface laptop. It reads about 150 tokens a second and writes about 18 (measured Dec 27, 2026). Every change to it has to pass a safety test first, including a 15-minute drill where it takes over for real. Two old Android tablets run a small model each as extra nodes.</p></div>
+        <div class="entry"><span>natal</span><p>Our own model for reading job posts: pay, years of experience, remote or not, and visa sponsorship, where the regular parser finds nothing. On a hand-checked set of 40 postings it got all 40 right.</p></div>
+        <div class="entry"><span>blackfish</span><p>A terminal app for the whole fleet. It routes each chat to the right local model, opens any agent's session in a tab, and only lets free cloud models see text that's meant to be public. <span class="tag">Python · Textual</span></p></div>
+        <div class="entry"><span>resumechef</span><p>Upload a master resume and a job posting, get back a tailored resume with an ATS keyword score, ready as a PDF. <a href="https://resumechef.vercel.app">resumechef.vercel.app</a> <span class="tag">Next.js · Claude</span></p></div>
+        <div class="entry"><span>megawatt-report</span><p>A weekly, data-only report on data center power, grid and land. A scraper pipeline collects, filters, dedupes and ranks sources, computes the figures and charts, and Claude drafts the issue for Substack.  <span class="tag">Python</span></p></div>
+        <div class="entry"><span>gsoc-ai</span><p>A desktop app for global security operations centers: incident triage, monitoring and threat intelligence with AI help. <span class="tag">Tauri · Rust · TypeScript</span></p></div>
+        <div class="entry"><span>momo</span><p>A personal assistant you text on Telegram or iMessage that does the errand instead of telling you how. <a href="https://www.textmomo.app">textmomo.app</a></p></div>
+        <div class="entry"><span>flipcast</span><p>Turns one horizontal video into vertical, square and wide cuts right in the browser. Face detection and speech-to-text run in the page, so your footage never leaves your device. <a href="https://flipcast.dev">flipcast.dev</a> <span class="tag">FFmpeg WASM · MediaPipe · Whisper</span></p></div>
+        <div class="entry"><span>dropink</span><p>An AI tattoo design assistant. <span class="tag">TypeScript</span></p></div>
+        <div class="entry"><span>afaan-oromoo-llm</span><p>Language model resources for Afaan Oromoo, a language most models barely know.</p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">Jun 2025 -</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/starbucks.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Senior Analyst</span> at <a href="https://starbucks.com" class="company">Starbucks</a>. Supporting Genetec across North America. Build and maintain Microsoft 365 (Power Automate, SharePoint) automation and reporting pipelines, leverage Power BI for analytics, and lead migration to Resolver for centralized risk management and incident tracking.
-        </div>
+    <section>
+      <div class="cmd">cat technical-work.log</div>
+      <div class="out log">
+        <div><time>jobs</time><p>Scrapers for the job boards companies actually use (Greenhouse, Lever, Ashby, Workday and more). A job comes down when it disappears from a board we read cleanly, and a guard holds back any board that suddenly loses most of its jobs.</p></div>
+        <div><time>crawl</time><p>A public crawler fleet on GitHub Actions that hands its results back as encrypted artifacts.</p></div>
+        <div><time>data</time><p>Postgres 17 with pgvector behind pgBouncer on a single small server. Search vectors are made locally with ONNX, so there's no paid embedding API. The database backup gets a real restore drill every week.</p></div>
+        <div><time>links</time><p>Every job points at a real posting. Sign-in pages, careers homepages and whole job boards get caught and fixed instead of shown.</p></div>
+        <div><time>truth</time><p>Facts on a form come only from your resume or your saved answers. If we can't read a number, it says "not available", never a guessed 0.</p></div>
+        <div><time>ci</time><p>Self-hosted CI runners on my own machines, so builds and scheduled jobs don't depend on paid minutes.</p></div>
+        <div><time>review</time><p>Every change goes through tests, an independent AI code review and a person before it ships.</p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">Jun 2020 -</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/amazon.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Senior Information Technology Support</span> at <a href="https://amazon.com" class="company">Amazon</a>. Supporting MDF and IDF infrastructure across multiple Amazon sites, including Juniper SRX firewall configuration deployments, APC NetBotz firmware upgrades, Cisco switch lifecycle updates, and VLAN automation. Leading VSM/NVR server rebuilds to improve Loss Prevention investigation efficiency.
-        </div>
+    <section>
+      <div class="cmd">history | grep work</div>
+      <div class="out hist">
+        <div><time>2025 to now</time><p><b>Founder</b> at <a href="https://www.recrutas.ai">Recrutas</a>. Building the job search tool and the AI systems above.</p></div>
+        <div><time>Jun 2025</time><p><b>Senior Analyst</b> at <a href="https://starbucks.com">Starbucks</a>. Supporting Genetec across North America. I build and maintain Microsoft 365 automation and reporting (Power Automate, SharePoint), use Power BI for analytics, and lead the move to Resolver for central risk management and incident tracking.</p></div>
+        <div><time>Jun 2020</time><p><b>Senior IT Support</b> at <a href="https://amazon.com">Amazon</a>. MDF and IDF infrastructure across several sites: Juniper SRX firewall deployments, APC NetBotz firmware upgrades, Cisco switch lifecycle updates and VLAN automation. I lead VSM/NVR server rebuilds that make Loss Prevention investigations faster.</p></div>
+        <div><time>2022 to 2025</time><p><b>IT Consultant</b> at <a href="https://eec-wa.org">Equity in Education Coalition</a>. Full-stack development and architecture of the <a href="https://eec-wa.org/digital-equity/connectwa-coalition/connectwa-app/">ConnectWA app</a>, serving 250K+ users across 23+ nonprofits: cloud deployments, CI/CD with GitHub Actions and performance work. Operational efficiency up 50%.</p></div>
+        <div><time>2021 to 2022</time><p><b>IT Consultant</b> at <a href="https://pella.com">Pella Corporation</a>. Tier 2 and 3 support through Pomeroy Technologies and TATA Consultancy: IMACD workflows, hardware diagnostics, OS and app troubleshooting, data migration, VPN and network setup.</p></div>
+        <div><time>2021</time><p><b>Software Quality Engineer</b> at TECKpert. Led quality engineering for the <a href="https://mylongbow.com/">Longbow Dashboard</a>, a platform that uses quantitative models for consistent investment results.</p></div>
+        <div><time>2019 to 2020</time><p><b>IT Support Engineer</b> (internship) at <a href="https://becu.org">BECU</a>. The <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis">Azure Pipelines Error Analysis</a> project: release logs analyzed with KQL and PowerShell to find the top 10 errors and Azure resource use.</p></div>
+        <div><time>2015 to 2017</time><p><b>Support Engineer</b> at <a href="https://hexagonview.com/">Hexagon Computer Systems</a>. CMS-based web apps and business websites in Ethiopia.</p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">2022 - 2025</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/eec-wa.org" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">IT Consultant</span> at <a href="https://eec-wa.org" class="company">Equity in Education Coalition</a>. Worked on full-stack development and architecture of the <a href="https://eec-wa.org/digital-equity/connectwa-coalition/connectwa-app/">ConnectWA app</a>, serving 250K+ users across 23+ nonprofits. Supported cloud-based deployments, CI/CD pipelines via Git Actions, and performance optimization. Improved operational efficiency by 50%.
-        </div>
+    <section>
+      <div class="cmd">cat education.txt</div>
+      <div class="out hist">
+        <div><time>2018 to 2019</time><p><b>Professional Graduate Certificate</b>, Data Science, <a href="https://www.pdx.edu/business/">Portland State University School of Business</a></p></div>
+        <div><time>2012 to 2017</time><p><b>BSc</b>, Electrical and Computer Engineering, <a href="https://www.aau.edu.et/">Addis Ababa University</a></p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">2021 - 2022</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/pella.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">IT Consultant</span> at <a href="https://pella.com" class="company">Pella Corporation</a>. Tier 2/3 support requests via Pomeroy Technologies and TATA Consultancy. Executed IMACD workflows, endpoint hardware diagnostics, OS/application troubleshooting, data backup/migration, and VPN/network configuration.
-        </div>
+    <section>
+      <div class="cmd">ls projects/</div>
+      <div class="out list">
+        <div class="entry"><span>streetpost</span><p>Free, open-source, location-locked community notice boards. <span class="tag">Dart</span></p></div>
+        <div class="entry"><span>rainier-it</span><p>IT services and solutions platform. <span class="tag">TypeScript</span></p></div>
+        <div class="entry"><span>azure-pipelines</span><p>A reusable PowerShell framework for analyzing Azure DevOps pipeline errors and Azure resource usage. <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis">code</a></p></div>
+        <div class="entry"><span>devfesto</span><p>My operating guide for turning a prototype into a real V1: paying down technical debt, test-first quality gates and architectural discipline.</p></div>
+        <div class="entry"><span>ai-bootcamp</span><p>Curated AI resources and learning materials. <a href="https://github.com/abaskabato/AIBootCamp">code</a></p></div>
+        <div class="entry"><span>beta-seattle</span><p>A community platform for Seattle's tech and innovation scene.</p></div>
+        <div class="entry"><span>affordaboat</span><p>Affordable boat ownership.</p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">2021</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/becu.org" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Software Quality Engineer</span> at TECKpert. Led software quality engineering for the <a href="https://mylongbow.com/">Longbow Dashboard</a>, a proprietary platform that utilizes quantitative models to achieve consistent investment results.
-        </div>
+    <section>
+      <div class="cmd">ls writing/</div>
+      <div class="out log">
+        <div><time>2025</time><p><a href="https://medium.com/@Abas_Kabato/measuring-innovation-fda256fe8647">Measuring Innovation</a>. How we define and track progress in technology and society.</p></div>
+        <div><time>2025</time><p><a href="https://eec-wa.org/news/bridging-the-digital-divide-why-digital-equity-matters-in-washington-and-beyond/">Bridging the Digital Divide</a>. Why digital equity matters in Washington and beyond.</p></div>
+        <div><time>2024</time><p><a href="https://expo.dev/blog/from-idea-to-google-play-store-in-100-days">From idea to Google Play Store in 100 days</a>. On Expo's blog, as tech lead of the ConnectWA app.</p></div>
+        <div><time>2021</time><p><a href="https://medium.com/@Abas_Kabato/faith-is-hypothetical-risk-892159a353a1">Faith is Hypothetical Risk</a>. Where faith and risk-taking meet.</p></div>
+        <div><time>2021</time><p><a href="https://medium.com/@Abas_Kabato/average-people-money-time-problem-a556aa3abe">Average People 'Money-Time' Problem</a>. Money, time and the choices between them.</p></div>
+        <div><time>2021</time><p><a href="https://medium.com/@Abas_Kabato/is-your-thinking-as-clear-as-day-6a898b3a51b5">Is Your Thinking as Clear as Day?</a> On clarity in thought and decisions.</p></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">2019 - 2020</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/becu.org" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Information Technology Support Engineer</span> (Internship) at <a href="https://becu.org" class="company">BECU</a>. Worked on <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis">Azure Pipelines Error Analysis</a> project - analyzed release logs using KQL and PowerShell to identify top 10 errors and Azure resource usage.
-        </div>
+    <section>
+      <div class="cmd">cat contact</div>
+      <div class="out">
+        <div class="ls"><a href="https://github.com/abaskabato">github</a><a href="https://www.linkedin.com/in/abaskabato">linkedin</a><a href="https://x.com/abaskabato">x</a><a href="https://medium.com/@Abas_Kabato">medium</a><a href="mailto:abaskabato@gmail.com">abaskabato@gmail.com</a></div>
       </div>
+    </section>
 
-      <div class="entry row">
-        <div class="timespan">2015 - 2017</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/hexagonview.com" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Support Engineer</span> at <a href="https://hexagonview.com/" class="company">Hexagon Computer Systems</a>. Developed CMS-based web applications and contributed to the design and maintenance of multiple business websites in Ethiopia.
-        </div>
-      </div>
-    </div>
+    <section>
+      <div class="cmd" aria-label="prompt"><span class="cursor" aria-hidden="true"></span></div>
+    </section>
 
-    <div id="education" class="container">
-      <div class="ctitle">education</div>
-
-      <div class="entry row">
-        <div class="timespan">2018 - 2019</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/pdx.edu" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Professional Graduate Certificate</span>, Data Science at <a href="https://www.pdx.edu/business/" class="company">Portland State University - School of Business</a>.
-        </div>
-      </div>
-
-      <div class="entry row">
-        <div class="timespan">2012 - 2017</div>
-        <div class="ico">
-          <div class="entry-dot"></div>
-          <img src="https://logo.clearbit.com/aau.edu.et" onerror="this.style.display='none'" />
-        </div>
-        <div class="desc">
-          <span class="role">Bachelor's degree</span>, Electrical and Computer Engineering at <a href="https://www.aau.edu.et/" class="company">Addis Ababa University</a>.
-        </div>
-      </div>
-    </div>
-
-    <div id="bio" class="container">
-      <div class="ctitle">bio</div>
-      <p>Senior IT and Cloud Infrastructure Engineer with over seven years of experience building resilient, large-scale technology environments. Expert in DevOps-driven automation, cloud operations, and network engineering (Juniper/Cisco). Proven record improving operational efficiency by 50% and managing platforms serving 250,000+ users.</p>
-    </div>
-
-    <div class="gray-section">
-      <div id="projects" class="container">
-        <div class="ctitle">projects</div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>StreetPost</strong>
-            <span class="lang-tag">Dart</span>
-            <br>Free, open-source, location-locked community notice boards.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>Flip Cast</strong>
-            <span class="lang-tag">JavaScript</span>
-            <br>Open source 3D flip phone in your browser with thousands of live radio stations and podcasts.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>DropInK</strong>
-            <span class="lang-tag">TypeScript</span>
-            <br>Agentic Tattoo Design — AI-powered tattoo design assistant.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>Rainier IT</strong>
-            <span class="lang-tag">TypeScript</span>
-            <br>IT services and solutions platform.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <a href="https://github.com/abaskabato/Azure-Pipelines-Error-Analysis">Azure Pipelines Error Analysis</a>
-            <span class="lang-tag">PowerShell</span>
-            <br>A reusable PowerShell framework for analyzing Azure DevOps pipeline errors and Azure resource usage.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>GSOC AI</strong>
-            <span class="lang-tag">TypeScript</span>
-            <br>Agentic GSOC — AI-powered security operations center tooling.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>recrutasdevfesto</strong>
-            <br>The definitive operating guide for scaling a prototype into V1 — technical debt resolution, TDD quality gates, and architectural discipline.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <a href="https://github.com/abaskabato/AIBootCamp">AI BootCamp</a>
-            <br>Curated AI resources and learning materials.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>Afaan Oromoo LLM</strong>
-            <br>Language model resources for Afaan Oromoo.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>The MegaWatt Report</strong>
-            <br>Energy sector analysis and reporting.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>Beta Seattle</strong>
-            <br>Community platform for Seattle's tech and innovation scene.
-          </div>
-          <div class="pend"></div>
-        </div>
-
-        <div class="project">
-          <div class="pico"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" /></div>
-          <div class="pdesc">
-            <strong>AffordaBoat</strong>
-            <br>Affordable boat ownership platform.
-          </div>
-          <div class="pend"></div>
-        </div>
-      </div>
-    </div>
-
-    <div id="writing" class="container">
-      <div class="ctitle">writing</div>
-      <div class="writing-intro">I write about technology, engineering, philosophy, and the ideas shaping our future.</div>
-      <ul>
-        <li><span class="w-date">2025</span> <a href="https://medium.com/@Abas_Kabato/measuring-innovation-fda256fe8647">Measuring Innovation</a> — Exploring how we define and track progress in technology and society.</li>
-        <li><span class="w-date">2025</span> <a href="https://eec-wa.org/news/bridging-the-digital-divide-why-digital-equity-matters-in-washington-and-beyond/">Bridging the Digital Divide</a> — Why digital equity matters in Washington and beyond.</li>
-        <li><span class="w-date">2024</span> <a href="https://expo.dev/blog/from-idea-to-google-play-store-in-100-days">From idea to Google Play Store in 100 days</a> — Featured on Expo's blog as the tech lead behind the ConnectWA app.</li>
-        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/faith-is-hypothetical-risk-892159a353a1">Faith is Hypothetical Risk</a> — Exploring the intersection of faith and risk-taking mindset.</li>
-        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/average-people-money-time-problem-a556aa3abe">Average People 'Money-Time' Problem</a> — Reflections on the relationship between money, time, and life choices.</li>
-        <li><span class="w-date">2021</span> <a href="https://medium.com/@Abas_Kabato/is-your-thinking-as-clear-as-day-6a898b3a51b5">Is Your Thinking as Clear as Day?</a> — Exploring clarity in thought and decision-making.</li>
-      </ul>
-    </div>
-
-    <br><br><br>
-
-  </body>
+  </div>
+</main>
+</body>
 </html>
